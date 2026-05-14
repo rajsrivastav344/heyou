@@ -1,0 +1,176 @@
+.services { padding: 100px 0; }
+
+.services__header {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 64px;
+}
+.services__title {
+  max-width: 640px;
+  color: var(--black);
+}
+
+.services__layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Accordion */
+.services__accordion { display: flex; flex-direction: column; }
+
+.services__item {
+  border-top: 1px solid var(--gray100);
+  cursor: pointer;
+  transition: background .2s;
+}
+.services__item:last-child { border-bottom: 1px solid var(--gray100); }
+
+.services__item-header {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr 40px;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 0;
+}
+.services__item-num {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray300);
+  font-variant-numeric: tabular-nums;
+}
+.services__item-title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  transition: color .2s;
+}
+.services__item:hover .services__item-title { color: var(--gray500); }
+.services__item.open .services__item-title { color: var(--black); }
+
+.services__item-short {
+  font-size: 14px;
+  color: var(--gray500);
+  line-height: 1.5;
+}
+.services__item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--black);
+  transition: transform .3s;
+}
+.services__item.open .services__item-icon { transform: rotate(45deg); }
+
+.services__item-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .45s var(--ease-out), padding .3s;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 48px 0 48px;
+}
+.services__item.open .services__item-body {
+  max-height: 240px;
+  padding: 0 48px 28px 48px;
+}
+.services__item-body .body-md { color: var(--gray700); }
+
+.services__item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--black);
+  border-bottom: 1px solid var(--black);
+  padding-bottom: 2px;
+  width: fit-content;
+  transition: gap .2s, color .2s;
+}
+.services__item-link:hover { gap: 10px; color: var(--gray500); border-color: var(--gray500); }
+
+/* Right visual panel */
+.services__visual {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+.services__visual-inner {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--black);
+  padding: 40px;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.services__visual-orb {
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,255,0,.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+.services__visual-card { position: relative; z-index: 1; }
+.services__visual-card .display-md { color: var(--white); }
+
+.services__visual-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 32px;
+}
+.services__visual-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+}
+.services__visual-step-n {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.services__visual-step-lbl {
+  font-size: 14px;
+  color: rgba(255,255,255,.7);
+  font-weight: 400;
+  padding: 10px 0;
+}
+.services__visual-step-line {
+  position: absolute;
+  left: 13px;
+  top: 28px;
+  width: 1px;
+  height: 100%;
+  background: rgba(255,255,255,.1);
+}
+
+@media (max-width: 1100px) {
+  .services__layout { grid-template-columns: 1fr; }
+  .services__visual { display: none; }
+  .services__header { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .services { padding: 64px 0; }
+  .services__item-header { grid-template-columns: 36px 1fr 40px; }
+  .services__item-short { display: none; }
+  .services__item.open .services__item-body { padding: 0 36px 24px 36px; }
+}

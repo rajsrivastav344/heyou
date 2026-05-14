@@ -1,0 +1,123 @@
+.journal { padding: 100px 0; }
+
+.journal__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+.journal__title {
+  margin-top: 12px;
+  max-width: 480px;
+}
+.journal__all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--black);
+  border-bottom: 1px solid var(--black);
+  padding-bottom: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: gap .2s, color .2s;
+}
+.journal__all-link:hover { gap: 10px; color: var(--gray500); border-color: var(--gray500); }
+
+/* 2-column masonry-like grid */
+.journal__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+
+.journal__card {
+  display: block;
+  background: var(--card-bg);
+  color: var(--card-text);
+  text-decoration: none;
+  transition: opacity .2s;
+  min-height: 320px;
+}
+.journal__card:nth-child(1) { min-height: 380px; }
+.journal__card:nth-child(2) { min-height: 280px; }
+.journal__card:nth-child(3) { min-height: 300px; }
+.journal__card:nth-child(4) { min-height: 360px; }
+.journal__card:hover { opacity: .88; }
+
+.journal__card-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: inherit;
+  padding: 32px;
+}
+
+.journal__card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.journal__card-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.journal__tag {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  border-radius: 100px;
+  opacity: .6;
+}
+
+.journal__card-arrow {
+  width: 36px; height: 36px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transform: scale(.8);
+  transition: all .25s var(--ease-out);
+  flex-shrink: 0;
+}
+.journal__card:hover .journal__card-arrow {
+  opacity: .7;
+  transform: scale(1);
+}
+
+.journal__card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.journal__card-title {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.journal__card-excerpt {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: .65;
+  font-weight: 300;
+}
+.journal__read-time {
+  font-size: 12px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  opacity: .4;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .journal { padding: 64px 0; }
+  .journal__grid { grid-template-columns: 1fr; }
+  .journal__header { flex-direction: column; align-items: flex-start; }
+  .journal__card { min-height: 260px !important; }
+  .journal__card-inner { padding: 24px; }
+}

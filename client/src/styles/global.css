@@ -1,0 +1,89 @@
+/* ── Design tokens ─────────────────────────────────────── */
+:root {
+  --black:   #0A0A0A;
+  --white:   #F5F3EE;
+  --cream:   #F0EDE6;
+  --gray100: #E8E5DF;
+  --gray300: #C0BDB7;
+  --gray500: #888580;
+  --gray700: #3A3835;
+  --accent:  #C8FF00;     /* lime green — hero CTA accent */
+  --red:     #E8412A;
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --nav-h: 68px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul { list-style: none; }
+input, textarea, select { font-family: inherit; }
+
+/* ── Typography scale ──────────────────────────────────── */
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 112px);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: -0.03em;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.display-md {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gray500);
+}
+.body-lg { font-size: clamp(16px, 1.5vw, 20px); line-height: 1.6; font-weight: 300; }
+.body-md { font-size: 15px; line-height: 1.65; }
+
+/* ── Layout helpers ────────────────────────────────────── */
+.container { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
+@media (max-width: 768px) { .container { padding: 0 24px; } }
+
+/* ── Divider ───────────────────────────────────────────── */
+.divider { height: 1px; background: var(--gray100); }
+
+/* ── Fade-in animation ─────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp .8s var(--ease-out) both; }
+.fade-up-d1 { animation-delay: .1s; }
+.fade-up-d2 { animation-delay: .2s; }
+.fade-up-d3 { animation-delay: .35s; }
+.fade-up-d4 { animation-delay: .5s; }
+
+/* ── Scrolling ticker ──────────────────────────────────── */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
